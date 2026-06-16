@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Agency - The Future of Webdesign</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js for beautiful interactive financial charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        techbg: {
+                            900: '#090A0F',
+                            800: '#111827',
+                            700: '#1F2937',
+                            600: '#374151'
+                        },
+                        neonGreen: '#94A3B8',
+                        cyberBlue: '#CBD5E1',
+                        mutedRed: '#F87171'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090A0F;
+            color: #E2E8F0;
+        }
+        button, a {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090A0F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748B;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-techbg-900/95 border-b border-techbg-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-slate-700 flex items-center justify-center">
+                    <i data-lucide="cpu" class="w-6 h-6 text-slate-200"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-semibold tracking-wide text-slate-100">HEVI<span class="text-cyberBlue">CE</span></span>
+                    <span class="block text-[10px] text-slate-400 uppercase">Autonomous Agency</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#vision" class="text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">Vision</a>
+                <a href="#setup" class="text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">Phase 0</a>
+                <a href="#workflow" class="text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">Workflow</a>
+                <a href="#waas" class="text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">WaaS-Modell</a>
+                <a href="#scale" class="text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">Skalierung</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <a href="#cta" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-slate-100 bg-slate-800 border border-slate-700 rounded-lg hover:bg-slate-700 transition-colors mt-2">
+                    Jetzt Phase 0 starten
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION (The Vision) -->
+    <section id="vision" class="relative min-h-screen flex items-center justify-center pt-28 pb-20 bg-techbg-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-techbg-800 border border-techbg-700 mb-8">
+                <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span class="text-xs font-semibold tracking-wider text-slate-400 uppercase">AI-Driven Webdesign Revolution</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-slate-100 mb-6 leading-tight">
+                Minimalistisches Webdesign für
+                <span class="block text-5xl sm:text-6xl font-black text-white mt-2">skalierbare Agenturen</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-400 font-light mb-14 leading-relaxed">
+                Wir schaffen cleane, automatisierte Webauftritte mit klarem Fokus auf Positionierung, Prozesse und profitables Wachstum.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 mb-20">
+                <a href="#cta" class="w-full sm:w-auto px-7 py-3 bg-slate-100 text-slate-950 font-semibold rounded-full hover:bg-slate-200 transition-colors text-center">
+                    Jetzt starten
+                </a>
+                <a href="#setup" class="w-full sm:w-auto px-7 py-3 bg-transparent border border-slate-700 text-slate-300 font-medium rounded-full hover:border-slate-500 hover:text-slate-100 transition-colors text-center inline-flex items-center justify-center gap-2">
+                    <span>Konzept ansehen</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4 text-slate-400"></i>
+                </a>
+            </div>
+
+            <!-- Main Features -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                <div class="p-8 rounded-3xl bg-slate-950/80 border border-slate-800">
+                    <div class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-800 text-slate-200">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-100 mb-3">Automatisierte Prozesse</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Smart verknüpfte Workflows sorgen für klar strukturierte Lead- und Produktionspfade.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-slate-950/80 border border-slate-800">
+                    <div class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-800 text-slate-200">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-100 mb-3">Reduziertes Branding</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Klare Designlinien, starke Typografie und eine prägnante Markenbotschaft.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-slate-950/80 border border-slate-800">
+                    <div class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-800 text-slate-200">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-100 mb-3">Effiziente Teams</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Ein schlanker Betrieb, der auf Standardisierung und klare Rollen setzt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. PHASE 0 (The Setup) -->
+    <section id="setup" class="py-24 bg-transparent border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Infrastruktur & Fundament</span>
+                <h2 class="text-3xl sm:text-4xl font-semibold text-slate-100 mt-4 mb-6">Phase 0: Klarheit statt Komplexität</h2>
+                <p class="text-base text-slate-400">Wir legen das Fundament für automatisierte Agenturen: Werte, Prozesse und Wiederkehrende Einnahmen in einem reduzierten Webauftritt.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="p-8 rounded-3xl bg-slate-950/85 border border-slate-800">
+                    <h3 class="text-xl font-semibold text-slate-100 mb-3">Gerüst & Struktur</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">Vorbereitete Layouts minimieren Designentscheidungen und schaffen schnelle Startseiten.</p>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li>Klare Conversion-Struktur</li>
+                        <li>Mobile-first Ausrichtung</li>
+                        <li>SEO und Struktur-Markup</li>
+                    </ul>
+                </div>
+                <div class="p-8 rounded-3xl bg-slate-950/85 border border-slate-800">
+                    <h3 class="text-xl font-semibold text-slate-100 mb-3">Content & Sprache</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">Standardisierte Texte und passende Prompts sorgen für präzise Kommunikation.</p>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li>Tailwind-kompatible Prompts</li>
+                        <li>SEO-optimierte Wortwahl</li>
+                        <li>Automatisierte Bildanforderungen</li>
+                    </ul>
+                </div>
+                <div class="p-8 rounded-3xl bg-slate-950/85 border border-slate-800">
+                    <h3 class="text-xl font-semibold text-slate-100 mb-3">Technische Basis</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">Ein schlanker n8n-Kern verbindet Lead-Scans, Audits und Kunden-Onboarding automatisch.</p>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li>Audit & Scraping</li>
+                        <li>CRM-Synchronisation</li>
+                        <li>API-gestützte Datenflüsse</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. THE AGENTUR-WORKFLOW -->
+    <section id="workflow" class="py-24 relative overflow-hidden">
+        <div class="absolute right-0 top-1/4 w-[350px] h-[350px] bg-cyberBlue/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-neonGreen uppercase bg-neonGreen/10 px-3.5 py-1.5 rounded-full">Die Pipeline</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-4 mb-6">The Automated Client & Production Pipeline</h2>
+                <p class="text-base text-gray-400">Wie wir Leads generieren, überzeugen und eine maßgeschneiderte Website in Rekordzeit live bringen – fast komplett automatisiert.</p>
+            </div>
+
+            <!-- Vertical / Responsive Timeline Grid -->
+            <div class="relative border-l border-techbg-850 md:border-l-0 md:grid md:grid-cols-5 md:gap-4 lg:gap-6 pl-6 md:pl-0">
+                
+                <!-- Connector Line for Desktop -->
+                <div class="absolute top-[4.5rem] left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-cyberBlue via-neonGreen to-cyan-400 hidden md:block z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative bg-techbg-900/60 p-6 rounded-xl border border-techbg-800 hover:border-cyberBlue/40 transition-all duration-300 z-10 mb-8 md:mb-0">
+                    <div class="w-12 h-12 rounded-full bg-techbg-800 border-2 border-cyberBlue flex items-center justify-center font-bold text-white mb-4 shadow-lg shadow-cyberBlue/20 md:mx-auto">
+                        1
+                    </div>
+                    <div class="md:text-center">
+                        <span class="text-[10px] text-cyberBlue font-bold tracking-widest uppercase">Research</span>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-2">Automated Scraping</h4>
+                        <p class="text-xs text-gray-400">n8n orchestriert Apify & Phantombuster, um Google Maps nach unzureichenden Webauftritten in Zielregionen abzugrasen.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative bg-techbg-900/60 p-6 rounded-xl border border-techbg-800 hover:border-cyberBlue/40 transition-all duration-300 z-10 mb-8 md:mb-0">
+                    <div class="w-12 h-12 rounded-full bg-techbg-800 border-2 border-cyberBlue flex items-center justify-center font-bold text-white mb-4 shadow-lg shadow-cyberBlue/20 md:mx-auto">
+                        2
+                    </div>
+                    <div class="md:text-center">
+                        <span class="text-[10px] text-cyberBlue font-bold tracking-widest uppercase">Analysis</span>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-2">AI Website Audit</h4>
+                        <p class="text-xs text-gray-400">Ein GPT-4o-gestützter Vision-Agent scannt die Live-Websites der Leads nach kritischen UI/UX- und Ladegeschwindigkeit-Mängeln.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative bg-techbg-900/60 p-6 rounded-xl border border-techbg-800 hover:border-neonGreen/40 transition-all duration-300 z-10 mb-8 md:mb-0">
+                    <div class="w-12 h-12 rounded-full bg-techbg-800 border-2 border-neonGreen flex items-center justify-center font-bold text-white mb-4 shadow-lg shadow-neonGreen/20 md:mx-auto">
+                        3
+                    </div>
+                    <div class="md:text-center">
+                        <span class="text-[10px] text-neonGreen font-bold tracking-widest uppercase">Outreach</span>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-2">Personalized Pitch</h4>
+                        <p class="text-xs text-gray-400">Instantly.ai verschickt hochgradig personalisierte E-Mails, die das KI-generierte Audit-PDF als sofortigen Wert enthalten.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative bg-techbg-900/60 p-6 rounded-xl border border-techbg-800 hover:border-neonGreen/40 transition-all duration-300 z-10 mb-8 md:mb-0">
+                    <div class="w-12 h-12 rounded-full bg-techbg-800 border-2 border-neonGreen flex items-center justify-center font-bold text-white mb-4 shadow-lg shadow-neonGreen/20 md:mx-auto">
+                        4
+                    </div>
+                    <div class="md:text-center">
+                        <span class="text-[10px] text-neonGreen font-bold tracking-widest uppercase">Onboarding</span>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-2">Smart Onboarding</h4>
+                        <p class="text-xs text-gray-400">Nach Stripe-Zahlung triggert n8n die Wireframes in Relume und legt automatisch einen Kundenordner an.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="relative bg-techbg-900/60 p-6 rounded-xl border border-techbg-800 hover:border-cyan-400/40 transition-all duration-300 z-10">
+                    <div class="w-12 h-12 rounded-full bg-techbg-800 border-2 border-cyan-400 flex items-center justify-center font-bold text-white mb-4 shadow-lg shadow-cyan-400/20 md:mx-auto">
+                        5
+                    </div>
+                    <div class="md:text-center">
+                        <span class="text-[10px] text-cyan-400 font-bold tracking-widest uppercase">Delivery</span>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-2">Tuning & Finish</h4>
+                        <p class="text-xs text-gray-400">Unser Team übernimmt die Feinjustierung in Framer oder Webflow. Dauer bis zum Livegang: unter 2 Stunden.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Dynamic Workflow Simulator Area -->
+            <div class="mt-16 p-8 rounded-2xl bg-techbg-800/40 border border-techbg-800">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-neonGreen animate-pulse"></span>
+                            Live-Workflow-Visualisierung
+                        </h3>
+                        <p class="text-xs text-gray-400 mt-1">Simulieren Sie, was im Hintergrund passiert, wenn n8n das Audit und den Pitch vorbereitet.</p>
+                    </div>
+                    <button onclick="startSimulation()" id="simulateBtn" class="px-5 py-2.5 bg-cyberBlue hover:bg-cyberBlue/85 text-white text-xs font-semibold rounded-lg flex items-center gap-2 transition-all">
+                        <i data-lucide="play" class="w-4 h-4"></i>
+                        <span>Simulation starten</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Console/Log Screen -->
+                    <div class="md:col-span-2 bg-techbg-900 rounded-xl p-4 font-mono text-[11px] text-gray-300 border border-techbg-700 min-h-[160px] max-h-[160px] overflow-y-auto" id="terminalLog">
+                        <span class="text-cyberBlue">[SYSTEM]</span> n8n-Workflow im Standby-Modus.<br>
+                        <span class="text-gray-500">> Bereit für Trigger... Klicken Sie auf "Simulation starten".</span>
+                    </div>
+
+                    <!-- Client Target Box -->
+                    <div class="bg-techbg-900 rounded-xl p-4 border border-techbg-700 flex flex-col justify-between" id="clientTargetCard">
+                        <div>
+                            <span class="text-[10px] text-gray-500 font-bold uppercase block mb-1">Aktuelles Zielobjekt</span>
+                            <h4 class="text-sm font-bold text-white" id="targetName">Keines</h4>
+                            <p class="text-xs text-gray-400" id="targetBranch">-</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-techbg-800 flex justify-between items-center">
+                            <span class="text-xs text-gray-500">Audit Score:</span>
+                            <span class="text-xs font-bold text-white" id="auditScore">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. FINANCIALS & SCALE (WaaS Model) -->
+    <section id="waas" class="py-24 bg-techbg-800/20 border-y border-techbg-800 relative">
+        <div class="absolute bottom-1/4 left-1/4 w-[300px] h-[300px] bg-neonGreen/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-cyberBlue uppercase bg-cyberBlue/10 px-3.5 py-1.5 rounded-full">Business Modell</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-4 mb-6">Website-as-a-Service (WaaS)</h2>
+                <p class="text-base text-gray-400">Ein skalierbares Subscription-Modell sorgt für extrem berechenbaren, monatlich wiederkehrenden Umsatz (MRR) bei gleichzeitig verschwindend geringen Grenzkosten.</p>
+            </div>
+
+            <!-- Pricing & Costs Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch mb-16">
+                <!-- Pricing Side (Neon Green Focus) -->
+                <div class="p-8 sm:p-10 rounded-2xl bg-techbg-900 border border-neonGreen/20 shadow-2xl shadow-neonGreen/5 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-neonGreen/5 rounded-full blur-3xl pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <span class="text-xs font-bold tracking-widest text-neonGreen uppercase bg-neonGreen/10 px-3 py-1 rounded-full">Kunden-Pricing</span>
+                            <i data-lucide="arrow-up-right" class="w-6 h-6 text-neonGreen"></i>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <span class="text-xs text-gray-400 block uppercase font-medium">Einmalige Einrichtungsgebühr</span>
+                                <h3 class="text-4xl sm:text-5xl font-black text-white mt-1">499 €</h3>
+                                <p class="text-xs text-gray-400 mt-1">Für Konzeption, KI-gestützte Struktur- und Wireframing-Erstellung.</p>
+                            </div>
+                            <div class="border-t border-techbg-800 pt-6">
+                                <span class="text-xs text-gray-400 block uppercase font-medium">Monatliches Abo (WaaS)</span>
+                                <h3 class="text-4xl sm:text-5xl font-black text-neonGreen mt-1">119 € <span class="text-base font-normal text-gray-400">/ Monat</span></h3>
+                                <p class="text-xs text-gray-400 mt-1">Inklusive schnellem Cloud-Hosting, technischem Support und rechtlicher Absicherung.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-techbg-800">
+                        <h4 class="text-sm font-semibold text-white mb-2">Was der Kunde bekommt:</h4>
+                        <div class="grid grid-cols-2 gap-2 text-xs text-gray-400">
+                            <div class="flex items-center space-x-2"><i data-lucide="check" class="w-4 h-4 text-neonGreen"></i><span>DGSVO Konformität</span></div>
+                            <div class="flex items-center space-x-2"><i data-lucide="check" class="w-4 h-4 text-neonGreen"></i><span>High-Speed Hosting</span></div>
+                            <div class="flex items-center space-x-2"><i data-lucide="check" class="w-4 h-4 text-neonGreen"></i><span>1h Support / Mo.</span></div>
+                            <div class="flex items-center space-x-2"><i data-lucide="check" class="w-4 h-4 text-neonGreen"></i><span>SEO-Monitoring</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cost Side (Muted Red Focus) -->
+                <div class="p-8 sm:p-10 rounded-2xl bg-techbg-900 border border-techbg-800 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-mutedRed/5 rounded-full blur-3xl pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <span class="text-xs font-bold tracking-widest text-mutedRed uppercase bg-mutedRed/10 px-3 py-1 rounded-full">Betriebskosten (Fix & Variabel)</span>
+                            <i data-lucide="arrow-down-right" class="w-6 h-6 text-mutedRed"></i>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <span class="text-xs text-gray-400 block uppercase font-medium">Fixe Agentur-Softwarekosten</span>
+                                <h3 class="text-3xl sm:text-4xl font-black text-white mt-1">~150 € <span class="text-base font-normal text-gray-400">/ Monat</span></h3>
+                                <p class="text-xs text-gray-400 mt-1">Deckt n8n Cloud, Phantombuster, OpenAI API Token-Kontingente und Framer Pro Workspace ab.</p>
+                            </div>
+                            <div class="border-t border-techbg-800 pt-6">
+                                <span class="text-xs text-gray-400 block uppercase font-medium">Variable Kosten pro Kunde</span>
+                                <h3 class="text-3xl sm:text-4xl font-black text-mutedRed mt-1">~20 € <span class="text-base font-normal text-gray-400">/ Kunde / Monat</span></h3>
+                                <p class="text-xs text-gray-400 mt-1">Für das individuelle Hosting-Paket und Serverressourcen der Kunden-Instanz.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-techbg-800">
+                        <h4 class="text-sm font-semibold text-white mb-2">Kosten-Aufschlüsselung im Detail:</h4>
+                        <div class="grid grid-cols-2 gap-2 text-xs text-gray-400">
+                            <div class="flex items-center space-x-2"><i data-lucide="minus" class="w-4 h-4 text-mutedRed"></i><span>n8n Cloud: 20€/Mo</span></div>
+                            <div class="flex items-center space-x-2"><i data-lucide="minus" class="w-4 h-4 text-mutedRed"></i><span>Framer Team: 30€/Mo</span></div>
+                            <div class="flex items-center space-x-2"><i data-lucide="minus" class="w-4 h-4 text-mutedRed"></i><span>Apify/Scraper: 40€/Mo</span></div>
+                            <div class="flex items-center space-x-2"><i data-lucide="minus" class="w-4 h-4 text-mutedRed"></i><span>API Token: 40€/Mo</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Profit Calculator Tool -->
+            <div class="bg-techbg-900 rounded-2xl border border-techbg-800 p-8">
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold text-white">Echtzeit-WaaS-Kalkulator</h3>
+                    <p class="text-xs text-gray-400 mt-1">Passen Sie die Anzahl Ihrer Kunden an und beobachten Sie die finanzielle Dynamik Ihrer autonomen Agentur.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <!-- Range Slider -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-300 font-medium">Aktive Kunden:</span>
+                            <span class="text-2xl font-black text-cyberBlue" id="calcClientCount">15</span>
+                        </div>
+                        <input type="range" id="calcSlider" min="0" max="100" value="15" class="w-full h-2 bg-techbg-800 rounded-lg appearance-none cursor-pointer accent-cyberBlue">
+                        <div class="flex justify-between text-[10px] text-gray-500">
+                            <span>0 Kunden</span>
+                            <span>50 Kunden</span>
+                            <span>100 Kunden</span>
+                        </div>
+                    </div>
+
+                    <!-- Calculated Metrics -->
+                    <div class="md:col-span-2 grid grid-cols-3 gap-4">
+                        <div class="p-4 bg-techbg-800 rounded-xl border border-techbg-700/60 text-center">
+                            <span class="text-[10px] text-gray-400 block uppercase mb-1">Monatlicher Umsatz</span>
+                            <span class="text-lg sm:text-2xl font-black text-white" id="calcRev">1.785 €</span>
+                        </div>
+                        <div class="p-4 bg-techbg-800 rounded-xl border border-techbg-700/60 text-center">
+                            <span class="text-[10px] text-gray-400 block uppercase mb-1">Gesamtkosten (inkl. Var)</span>
+                            <span class="text-lg sm:text-2xl font-black text-mutedRed" id="calcCost">450 €</span>
+                        </div>
+                        <div class="p-4 bg-techbg-800 rounded-xl border border-neonGreen/20 text-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-neonGreen/5"></div>
+                            <span class="text-[10px] text-neonGreen block uppercase mb-1 relative z-10">Monatlicher Profit</span>
+                            <span class="text-lg sm:text-2xl font-black text-neonGreen relative z-10" id="calcProfit">1.335 €</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. GROWTH CHART SECTION -->
+    <section id="scale" class="py-24 relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyberBlue/5 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-neonGreen uppercase bg-neonGreen/10 px-3.5 py-1.5 rounded-full">Die Skalierung</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-4 mb-6">Revenue, Profit & Cost Scaling</h2>
+                <p class="text-base text-gray-400">Bereits ab dem zweiten Kunden arbeitet die Agentur profitabel. Ab 20 Kunden entsteht dank der n8n-Automatisierung eine hochgradig profitable Wachstumsmaschine.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Data Table (Left 5 Columns) -->
+                <div class="lg:col-span-5 bg-techbg-900 rounded-2xl border border-techbg-800 p-6">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i data-lucide="table" class="w-5 h-5 text-cyberBlue"></i>
+                        Skalierungskennzahlen
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-gray-300">
+                            <thead class="text-xs text-gray-400 uppercase bg-techbg-800/60 border-b border-techbg-700">
+                                <tr>
+                                    <th class="py-3 px-4 rounded-l-lg">Kunden</th>
+                                    <th class="py-3 px-4">Umsatz</th>
+                                    <th class="py-3 px-4">Kosten</th>
+                                    <th class="py-3 px-4 rounded-r-lg text-neonGreen">Profit</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-techbg-800">
+                                <tr class="hover:bg-techbg-800/30 transition-colors">
+                                    <td class="py-3 px-4 font-semibold">0</td>
+                                    <td class="py-3 px-4">0 €</td>
+                                    <td class="py-3 px-4 text-mutedRed">150 €</td>
+                                    <td class="py-3 px-4 text-mutedRed font-medium">-150 €</td>
+                                </tr>
+                                <tr class="hover:bg-techbg-800/30 transition-colors bg-neonGreen/5">
+                                    <td class="py-3 px-4 font-semibold">5</td>
+                                    <td class="py-3 px-4">595 €</td>
+                                    <td class="py-3 px-4">250 €</td>
+                                    <td class="py-3 px-4 text-neonGreen font-semibold">+345 €</td>
+                                </tr>
+                                <tr class="hover:bg-techbg-800/30 transition-colors">
+                                    <td class="py-3 px-4 font-semibold">10</td>
+                                    <td class="py-3 px-4">1.190 €</td>
+                                    <td class="py-3 px-4">350 €</td>
+                                    <td class="py-3 px-4 text-neonGreen font-semibold">+840 €</td>
+                                </tr>
+                                <tr class="hover:bg-techbg-800/30 transition-colors">
+                                    <td class="py-3 px-4 font-semibold">20</td>
+                                    <td class="py-3 px-4">2.380 €</td>
+                                    <td class="py-3 px-4">550 €</td>
+                                    <td class="py-3 px-4 text-neonGreen font-bold">+1.830 €</td>
+                                </tr>
+                                <tr class="hover:bg-techbg-800/30 transition-colors">
+                                    <td class="py-3 px-4 font-semibold">30</td>
+                                    <td class="py-3 px-4">3.570 €</td>
+                                    <td class="py-3 px-4">750 €</td>
+                                    <td class="py-3 px-4 text-neonGreen font-extrabold">+2.820 €</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-6 p-4 rounded-xl bg-neonGreen/5 border border-neonGreen/20">
+                        <p class="text-xs text-neonGreen leading-relaxed font-medium">
+                            <i class="inline-block w-1.5 h-1.5 rounded-full bg-neonGreen mr-1.5 align-middle"></i>
+                            Der Break-even-Point wird bereits bei <strong>nur 2 aktiven Kunden</strong> erreicht. Jedes weitere Wachstum erzielt eine Netto-Profitmarge von <strong>fast 80 %</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visual Chart (Right 7 Columns) -->
+                <div class="lg:col-span-7 bg-techbg-900 rounded-2xl border border-techbg-800 p-6 h-[400px] flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="trending-up" class="w-5 h-5 text-neonGreen"></i>
+                            Wachstumsdiagramm (WaaS MRR)
+                        </h3>
+                        <span class="text-xs text-gray-500">Umsatz vs. Kosten</span>
+                    </div>
+                    <!-- Chart container -->
+                    <div class="relative flex-grow">
+                        <canvas id="growthChart" class="w-full h-full"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CALL TO ACTION (The Pitch Close) -->
+    <section id="cta" class="py-28 relative overflow-hidden bg-gradient-to-t from-techbg-900 via-techbg-800/50 to-techbg-900">
+        <!-- Abstract Tech grids/nodes in background of CTA -->
+        <div class="absolute inset-0 opacity-10 flex items-center justify-center pointer-events-none">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-cyberBlue/10 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="text-xs font-bold tracking-widest text-cyberBlue uppercase bg-cyberBlue/10 px-3.5 py-1.5 rounded-full mb-6 inline-block">Die Ziellinie</span>
+            
+            <h2 class="text-4xl sm:text-6xl font-black text-white leading-tight mb-4">
+                Minimal Risk. <br class="sm:hidden"> High Scalability.
+            </h2>
+            
+            <p class="text-lg sm:text-xl text-gray-400 font-light mb-12 max-w-2xl mx-auto">
+                Bist du bereit, Phase 0 am kommenden Wochenende zu starten und das Fundament für deine automatisierte Webdesign-Agentur zu legen?
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <button onclick="triggerCtaAction()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-cyberBlue to-neonGreen text-techbg-900 font-bold rounded-lg shadow-xl shadow-cyberBlue/25 hover:scale-[1.03] transition-all duration-300 text-center">
+                    Start Phase 0 Now
+                </button>
+            </div>
+
+            <!-- Trust signals -->
+            <div class="mt-16 pt-8 border-t border-techbg-800 flex flex-wrap justify-center items-center gap-8 text-xs text-gray-500">
+                <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-neonGreen"></i> Keine Agentur-Vorkenntnisse nötig</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4 text-cyberBlue"></i> n8n Setup in unter 24h</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-cyan-400"></i> Erste Kundenakquise an Tag 3</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification system / Modal wrapper (Replaces raw alerts) -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center z-[100] p-4">
+        <div class="bg-techbg-900 border border-cyberBlue/30 rounded-2xl p-6 sm:p-8 max-w-md w-full relative">
+            <div class="w-16 h-16 rounded-full bg-neonGreen/15 flex items-center justify-center mb-6 mx-auto">
+                <i data-lucide="rocket" class="w-8 h-8 text-neonGreen"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white text-center mb-2">Phase 0 freigeschaltet!</h3>
+            <p class="text-sm text-gray-400 text-center mb-6">
+                Herzlichen Glückwunsch! Du hast soeben die Roadmap für deine automatisierte n8n Agentur initiiert. Die Deployment-Files wurden bereitgestellt.
+            </p>
+            <div class="bg-techbg-800 p-4 rounded-xl border border-techbg-700 font-mono text-[11px] text-gray-300 mb-6">
+                <span class="text-neonGreen">bash-cmd:</span> git clone autonomous-agency/phase-0-ready
+                <br>
+                <span class="text-cyberBlue">system:</span> Bootstrapping complete. 3 Core templates active.
+            </div>
+            <button onclick="closeModal()" class="w-full py-3 bg-cyberBlue hover:bg-cyberBlue/85 text-white font-semibold rounded-lg transition-colors">
+                Schließen & Loslegen
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-techbg-900 border-t border-techbg-800 py-12 text-center text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <div class="w-6 h-6 rounded bg-gradient-to-tr from-cyberBlue to-neonGreen flex items-center justify-center">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5 text-techbg-900"></i>
+                </div>
+                <span class="font-extrabold text-white tracking-wider">HEVICE</span>
+            </div>
+            <p class="mb-2">&copy; 2026 HEVICE Autonomous Agency. Alle Rechte vorbehalten.</p>
+            <p>Designed with deep passion for AI and scalable SaaS-WaaS Operations.</p>
+        </div>
+    </footer>
+
+    <!-- Initializations and interactivity scripts -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // ----------------- Interactive Chart Implementation -----------------
+        let scaleChart;
+        function initChart() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            // Linear scale dataset matching the requested metrics
+            const labels = ['0 Kunden', '5 Kunden', '10 Kunden', '20 Kunden', '30 Kunden'];
+            const revenueData = [0, 595, 1190, 2380, 3570];
+            const costsData = [150, 250, 350, 550, 750];
+            const profitData = [-150, 345, 840, 1830, 2820];
+
+            scaleChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Monatlicher Umsatz (€)',
+                            data: revenueData,
+                            borderColor: '#0066FF', // Cyber Blue
+                            backgroundColor: 'rgba(0, 102, 255, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: '#0066FF',
+                            pointHoverRadius: 7
+                        },
+                        {
+                            label: 'Nettoprofit (€)',
+                            data: profitData,
+                            borderColor: '#00FF66', // Neon Green
+                            backgroundColor: 'rgba(0, 255, 102, 0.05)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: '#00FF66',
+                            pointHoverRadius: 7
+                        },
+                        {
+                            label: 'Betriebskosten (€)',
+                            data: costsData,
+                            borderColor: '#FF4D4D', // Muted Red
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            fill: false,
+                            tension: 0.1,
+                            pointBackgroundColor: '#FF4D4D'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            grid: {
+                                color: '#1E2638'
+                            },
+                            ticks: {
+                                color: '#9CA3AF',
+                                font: {
+                                    family: 'Inter'
+                                },
+                                callback: function(value) { return value + ' €'; }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#9CA3AF',
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#F3F4F6',
+                                font: {
+                                    family: 'Inter',
+                                    size: 11
+                                },
+                                boxWidth: 12,
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#121824',
+                            titleColor: '#FFFFFF',
+                            bodyColor: '#D1D5DB',
+                            borderColor: '#1E2638',
+                            borderWidth: 1,
+                            padding: 12,
+                            displayColors: true,
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.dataset.label.split(' (')[0] + ': ' + context.parsed.y + ' €';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Wait for page load
+        window.addEventListener('load', () => {
+            initChart();
+        });
+
+
+        // ----------------- Interactive Live WaaS Calculator -----------------
+        const slider = document.getElementById('calcSlider');
+        const calcClientCount = document.getElementById('calcClientCount');
+        const calcRev = document.getElementById('calcRev');
+        const calcCost = document.getElementById('calcCost');
+        const calcProfit = document.getElementById('calcProfit');
+
+        slider.addEventListener('input', function() {
+            const count = parseInt(this.value);
+            calcClientCount.innerText = count;
+
+            // Math scaling variables
+            const setupFeePerClientAverage = 499; // Optional context, we calculate MRR here
+            const monthlySubscriptionPrice = 119;
+            const fixedAgencyCosts = 150;
+            const variableCostPerClient = 20;
+
+            const totalRev = count * monthlySubscriptionPrice;
+            const totalCost = fixedAgencyCosts + (count * variableCostPerClient);
+            const totalProfit = totalRev - totalCost;
+
+            calcRev.innerText = totalRev.toLocaleString('de-DE') + ' €';
+            calcCost.innerText = totalCost.toLocaleString('de-DE') + ' €';
+            
+            if (totalProfit >= 0) {
+                calcProfit.innerText = '+' + totalProfit.toLocaleString('de-DE') + ' €';
+                calcProfit.className = "text-lg sm:text-2xl font-black text-neonGreen relative z-10";
+            } else {
+                calcProfit.innerText = totalProfit.toLocaleString('de-DE') + ' €';
+                calcProfit.className = "text-lg sm:text-2xl font-black text-mutedRed relative z-10";
+            }
+        });
+
+
+        // ----------------- Live Workflow Simulator Logic -----------------
+        const terminalLog = document.getElementById('terminalLog');
+        const targetName = document.getElementById('targetName');
+        const targetBranch = document.getElementById('targetBranch');
+        const auditScore = document.getElementById('auditScore');
+        const simulateBtn = document.getElementById('simulateBtn');
+
+        const targets = [
+            { name: "Elektro-Meisterbetrieb Müller", branch: "Elektriker", score: "34%" },
+            { name: "Ristorante Da Vinci", branch: "Gastronomie / Restaurant", score: "19%" },
+            { name: "Dachdeckerei Schmidt & Söhne", branch: "Dachdecker", score: "42%" },
+            { name: "Zahnarztpraxis Dr. Weitbrecht", branch: "Medizin / Ärzte", score: "28%" }
+        ];
+
+        let simActive = false;
+
+        function appendLog(text, type = 'info') {
+            let colorClass = "text-gray-300";
+            if (type === 'sys') colorClass = "text-cyberBlue";
+            if (type === 'success') colorClass = "text-neonGreen";
+            if (type === 'warning') colorClass = "text-amber-400";
+            if (type === 'error') colorClass = "text-mutedRed";
+
+            terminalLog.innerHTML += `<br><span class="${colorClass}">${text}</span>`;
+            terminalLog.scrollTop = terminalLog.scrollHeight;
+        }
+
+        async function startSimulation() {
+            if (simActive) return;
+            simActive = true;
+            simulateBtn.disabled = true;
+            simulateBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const randomTarget = targets[Math.floor(Math.random() * targets.length)];
+            
+            terminalLog.innerHTML = `<span class="text-cyberBlue">[SYSTEM]</span> n8n-Workflow gestartet...`;
+            
+            await sleep(1000);
+            appendLog(`[1/5] Triggere Google Maps Scraper (Apify)...`, 'sys');
+            await sleep(1200);
+            appendLog(`[FOUND] Neuer Lead identifiziert: <strong>${randomTarget.name}</strong> (${randomTarget.branch})`, 'info');
+            
+            // Update Card
+            targetName.innerText = randomTarget.name;
+            targetBranch.innerText = randomTarget.branch;
+            targetBranch.classList.add('text-cyberBlue');
+
+            await sleep(1500);
+            appendLog(`[2/5] Starte KI-Website-Audit mit GPT-4o-Vision-API...`, 'sys');
+            appendLog(`-> Analysiere Responsiveness, SSL, SEO-Tags und Ladezeit...`, 'gray-500');
+            await sleep(1800);
+            
+            auditScore.innerText = randomTarget.score;
+            auditScore.className = "text-xs font-bold text-mutedRed";
+            appendLog(`[RESULT] Audit abgeschlossen. Score: ${randomTarget.score} (KRITISCHE DESIGNDEFIZITE ERKANNT)`, 'error');
+
+            await sleep(1500);
+            appendLog(`[3/5] Generiere hochpersonalisiertes PDF-Angebot...`, 'sys');
+            await sleep(1000);
+            appendLog(`[4/5] Instantly.ai API getriggert. Bereite E-Mail an Entscheider vor...`, 'sys');
+            appendLog(`-> Empfänger: info@${randomTarget.name.toLowerCase().replace(/[^a-z0-9]/g, '')}.de`, 'gray-500');
+            await sleep(1500);
+            appendLog(`[SUCCESS] E-Mail inkl. Audit-PDF-Anhang erfolgreich versendet!`, 'success');
+            
+            await sleep(1000);
+            appendLog(`[SYSTEM] Workflow abgeschlossen. Kehre zurück in Standby.`, 'success');
+            
+            simulateBtn.disabled = false;
+            simulateBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            simActive = false;
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+
+        // ----------------- Custom Modal Handlers -----------------
+        function triggerCtaAction() {
+            const modal = document.getElementById('modalOverlay');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modalOverlay');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
